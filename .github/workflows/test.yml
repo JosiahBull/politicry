@@ -44,11 +44,3 @@ jobs:
           coverage run --branch --context=ci --source src -m pytest
           coverage report
           coverage xml
-
-      - name: Upload Coverage Report
-        uses: codecov/codecov-action@v3
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          files: ./backend/coverage.xml
-          fail_ci_if_error: true
-          verbose: true
